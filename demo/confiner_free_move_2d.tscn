@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://hx4iy0qkx0d6"]
+
+[ext_resource type="Script" uid="uid://spg35psoeq06" path="res://addons/pcam_confiner/phantom_camera_confiner_2d.gd" id="1_conf"]
+[ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="2_pcam"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_host"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="4_icon"]
+[ext_resource type="Script" uid="uid://c2vtilaxlhmrm" path="res://demo/free_move_player_2d.gd" id="5_player"]
+[ext_resource type="Script" uid="uid://cjh8hc5aolcpd" path="res://demo/world_grid_2d.gd" id="6_grid"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="6_k5js8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(1300, 800)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(1600, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
+size = Vector2(1500, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_10"]
+size = Vector2(1200, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13"]
+size = Vector2(800, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(44, 44)
+
+[sub_resource type="Resource" id="Resource_dkkng"]
+script = ExtResource("6_k5js8")
+
+[node name="ConfinerFreeMoveTest" type="Node2D" unique_id=1927845519]
+
+[node name="Backdrop" type="CanvasLayer" parent="." unique_id=291216076]
+layer = -100
+
+[node name="ColorRect" type="ColorRect" parent="Backdrop" unique_id=1365534133]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0431373, 0.0509804, 0.0784314, 1)
+
+[node name="WorldGrid" type="Node2D" parent="." unique_id=1912758574]
+script = ExtResource("6_grid")
+
+[node name="Regions" type="Node2D" parent="." unique_id=1114492047]
+
+[node name="RoomStartArea2D" type="Area2D" parent="Regions" unique_id=1763080223]
+monitoring = false
+monitorable = false
+
+[node name="Shape1" type="CollisionShape2D" parent="Regions/RoomStartArea2D" unique_id=1472601295]
+position = Vector2(-850, -300)
+shape = SubResource("RectangleShape2D_1")
+debug_color = Color(0, 0.6, 0.701961, 0)
+
+[node name="Floor1" type="Polygon2D" parent="Regions/RoomStartArea2D" unique_id=968851154]
+z_index = -5
+color = Color(0.2, 0.45, 0.55, 0.3)
+polygon = PackedVector2Array(-1500, -700, -200, -700, -200, 100, -1500, 100)
+
+[node name="Outline1" type="Line2D" parent="Regions/RoomStartArea2D" unique_id=1706577488]
+points = PackedVector2Array(-1500, -700, -200, -700, -200, 100, -1500, 100)
+closed = true
+width = 3.0
+default_color = Color(0.5, 0.75, 0.85, 0.8)
+
+[node name="CorridorArea2D" type="Area2D" parent="Regions" unique_id=224968752]
+monitoring = false
+monitorable = false
+
+[node name="Shape1" type="CollisionShape2D" parent="Regions/CorridorArea2D" unique_id=259674952]
+position = Vector2(500, -300)
+shape = SubResource("RectangleShape2D_4")
+debug_color = Color(0, 0.6, 0.701961, 0)
+
+[node name="Floor1" type="Polygon2D" parent="Regions/CorridorArea2D" unique_id=1717227608]
+z_index = -5
+color = Color(0.35, 0.38, 0.52, 0.3)
+polygon = PackedVector2Array(-300, -600, 1300, -600, 1300, 0, -300, 0)
+
+[node name="Outline1" type="Line2D" parent="Regions/CorridorArea2D" unique_id=1132709704]
+points = PackedVector2Array(-300, -600, 1300, -600, 1300, 0, -300, 0)
+closed = true
+width = 3.0
+default_color = Color(0.65, 0.68, 0.82, 0.8)
+
+[node name="HallArea2D" type="Area2D" parent="Regions" unique_id=849977315]
+monitoring = false
+monitorable = false
+
+[node name="Shape1" type="CollisionShape2D" parent="Regions/HallArea2D" unique_id=509572045]
+position = Vector2(1950, -200)
+shape = SubResource("RectangleShape2D_7")
+debug_color = Color(0, 0.6, 0.701961, 0)
+
+[node name="Floor1" type="Polygon2D" parent="Regions/HallArea2D" unique_id=709952000]
+z_index = -5
+color = Color(0.28, 0.5, 0.36, 0.3)
+polygon = PackedVector2Array(1200, -700, 2700, -700, 2700, 300, 1200, 300)
+
+[node name="Outline1" type="Line2D" parent="Regions/HallArea2D" unique_id=1760901677]
+points = PackedVector2Array(1200, -700, 2700, -700, 2700, 300, 1200, 300)
+closed = true
+width = 3.0
+default_color = Color(0.58, 0.8, 0.66, 0.8)
+
+[node name="Shape2" type="CollisionShape2D" parent="Regions/HallArea2D" unique_id=796405546]
+position = Vector2(2100, 650)
+shape = SubResource("RectangleShape2D_10")
+debug_color = Color(0, 0.6, 0.701961, 0)
+
+[node name="Floor2" type="Polygon2D" parent="Regions/HallArea2D" unique_id=1489772904]
+z_index = -5
+color = Color(0.28, 0.5, 0.36, 0.3)
+polygon = PackedVector2Array(1500, 200, 2700, 200, 2700, 1100, 1500, 1100)
+
+[node name="Outline2" type="Line2D" parent="Regions/HallArea2D" unique_id=661767700]
+points = PackedVector2Array(1500, 200, 2700, 200, 2700, 1100, 1500, 1100)
+closed = true
+width = 3.0
+default_color = Color(0.58, 0.8, 0.66, 0.8)
+
+[node name="ShaftTopArea2D" type="Area2D" parent="Regions" unique_id=1139761480]
+monitoring = false
+monitorable = false
+
+[node name="Shape1" type="CollisionShape2D" parent="Regions/ShaftTopArea2D" unique_id=972281396]
+position = Vector2(1950, -1100)
+shape = SubResource("RectangleShape2D_13")
+debug_color = Color(0, 0.6, 0.701961, 0)
+
+[node name="Floor1" type="Polygon2D" parent="Regions/ShaftTopArea2D" unique_id=636199458]
+z_index = -5
+color = Color(0.52, 0.4, 0.24, 0.3)
+polygon = PackedVector2Array(1550, -1600, 2350, -1600, 2350, -600, 1550, -600)
+
+[node name="Outline1" type="Line2D" parent="Regions/ShaftTopArea2D" unique_id=1048368976]
+points = PackedVector2Array(1550, -1600, 2350, -1600, 2350, -600, 1550, -600)
+closed = true
+width = 3.0
+default_color = Color(0.82, 0.7, 0.54, 0.8)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=189892011]
+position = Vector2(-850, -300)
+script = ExtResource("5_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=2122794677]
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("4_icon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1861238628]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="MainPhantomCamera2D" type="Node2D" parent="." unique_id=739266396]
+top_level = true
+script = ExtResource("2_pcam")
+priority = 20
+follow_mode = 5
+zoom = Vector2(1.5, 1.5)
+tween_resource = SubResource("Resource_dkkng")
+tween_on_load = false
+dead_zone_width = 0.2
+dead_zone_height = 0.2
+show_viewfinder_in_play = true
+draw_limits = true
+
+[node name="Confiner2D" type="Node2D" parent="MainPhantomCamera2D" unique_id=2013653740]
+script = ExtResource("1_conf")
+player_path = NodePath("../../Player")
+region_paths = Array[NodePath]([NodePath("../../Regions/RoomStartArea2D"), NodePath("../../Regions/CorridorArea2D"), NodePath("../../Regions/HallArea2D"), NodePath("../../Regions/ShaftTopArea2D")])
+follow_offset = Vector2(0, 0)
+smooth_time = 0.02
+debug_log = true
+
+[node name="MainCamera2D" type="Camera2D" parent="." unique_id=334569722]
+top_level = true
+zoom = Vector2(1.5, 1.5)
+editor_draw_limits = true
+
+[node name="PhantomCameraHost" type="Node" parent="MainCamera2D" unique_id=906329433]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("3_host")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1706800942]
+
+[node name="Hint" type="Label" parent="HUD" unique_id=89015610]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 560.0
+offset_bottom = 132.0
+theme_override_font_sizes/font_size = 18
+text = "WASD / 方向键：四向自由移动     Shift：加速
+四个彩色区域共用一台相机：起点房 → 窄走廊 → L 形主厅 → 竖井
+无论走到哪里，画面都不会越出彩色区域"

@@ -1,0 +1,22 @@
+# Godot 4+ 专用忽略
+.godot/
+/android/
+
+# 导出产物
+/build/
+/export/
+*.translation
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# 本地验证用临时脚本（不提交）
+_tmp_*.gd
+_tmp_*.tscn
+
+# Phantom Camera 插件本体不随本仓库分发（见 README「安装」）
+/addons/phantom_camera/
